@@ -54,7 +54,7 @@ const BRAND = {
   logoLarguraHeader: 390,        // largura do logo no cabeçalho
 
   logoAlturaFooter:  63,       // altura do logo no rodapé
-  logoLarguraFooter: 5,        // largura do logo no rodapé
+  logoLarguraFooter: 75,        // largura do logo no rodapé
 
   logoInvertNoRodape: false,   // true = deixa o logo branco no rodapé escuro
 };
