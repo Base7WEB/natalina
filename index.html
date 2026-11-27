@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f0e7d3" />
+  <title>CharmDecor — Árvore de Natal 210 cm · Edição de fim de ano</title>
+  <meta name="description" content="Árvore de Natal cheia e realista, verde clássico, pé de ferro. Oferta especial de fim de ano." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css?v=15" />
+</head>
+<body>
+  <a class="skip" href="#oferta">Pular para a oferta</a>
+  <div class="progress" aria-hidden="true"><span data-progress></span></div>
+
+  <div class="atmos" aria-hidden="true">
+    <canvas class="atmos__canvas" id="particles"></canvas>
+    <div class="atmos__tint" data-tint></div>
+    <div class="atmos__grain"></div>
+  </div>
+
+  <header class="head" data-head>
+    <a class="head__brand" href="#top" aria-label="VÉSPER — início">
+      <span class="head__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 2 4 20h16L12 2Zm0 5 4.5 10h-9L12 7Z" fill="currentColor"/></svg>
+      </span>
+      <span class="head__name" data-brand-name>VÉSPER</span>
+    </a>
+    <nav class="head__nav">
+      <button class="head__fx" data-fx-toggle type="button" aria-pressed="false" title="Ativar/desativar animações">
+        <span aria-hidden="true">✦</span><span class="head__fx-label">animações</span>
+      </button>
+      <a class="head__link" href="#oferta" data-copy="nav.offer">A oferta</a>
+      <a class="head__cta" data-cta data-copy="nav.cta">Quero a minha</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO — pôster de campanha vivo ------------------------------- -->
+    <section class="hero" data-hero>
+      <span class="deco deco--laurel" data-art="laurel" data-depth="14" aria-hidden="true"></span>
+      <span class="deco deco--corner" data-art="corner" aria-hidden="true"></span>
+      <span class="deco deco--spark deco--spark-1" data-art="sparkle" aria-hidden="true"></span>
+      <span class="deco deco--spark deco--spark-2" data-art="sparkle" aria-hidden="true"></span>
+      <span class="deco deco--spark deco--spark-3" data-art="sparkle" aria-hidden="true"></span>
+
+      <div class="hero__copy">
+        <p class="hero__kicker" data-h="1" data-copy="hero.kicker">Promoção de fim de ano</p>
+        <h1 class="hero__title" data-h="2">
+          <span class="hero__title-top" data-copy="hero.lineTop">Árvore de Natal</span>
+          <span class="hero__size">
+            <b data-copy="hero.size">210</b><i data-copy="hero.sizeUnit">cm</i>
+          </span>
+        </h1>
+        <p class="hero__tagline" data-h="3" data-copy="hero.tagline">Cheia e realista</p>
+        <span class="deco deco--flourish" data-art="flourish" data-h="3" aria-hidden="true"></span>
+        <p class="hero__lead" data-h="4" data-copy="hero.lead"></p>
+        <ul class="hero__badges" data-h="5" data-badges></ul>
+        <div class="hero__buy" data-h="6">
+          <p class="hero__price">
+            <span class="hero__price-from">de <b data-price-from>R$ ——</b></span>
+            <span class="hero__price-to">por <b data-price-to>R$ ——</b></span>
+          </p>
+          <a class="btn btn--xl" data-cta><span data-copy="hero.cta">Quero a minha</span></a>
+        </div>
+      </div>
+
+      <div class="hero__stage">
+        <figure class="hero__photo" data-media="hero-photo" data-h="2">
+          <span class="hero__photo-tag" data-h="5" aria-hidden="true">
+            <b data-copy="hero.size">210</b><i data-copy="hero.sizeUnit">cm</i>
+          </span>
+        </figure>
+        <span class="deco deco--wreath" data-art="wreath" data-h="5" data-depth="26" aria-hidden="true"></span>
+      </div>
+
+      <span class="hero__scroll" data-h="6" aria-hidden="true">
+        <span data-copy="hero.scroll">role para ver</span>
+      </span>
+    </section>
+
+    <!-- MANIFESTO — momento escuro/rico ---------------------------- -->
+    <section class="manifesto" data-reveal="words">
+      <figure class="manifesto__bg" data-media="manifesto-bg" data-parallax data-speed="-14" aria-hidden="true"></figure>
+      <span class="deco deco--flourish deco--flourish-lg" data-art="flourish" aria-hidden="true"></span>
+      <p class="manifesto__text" data-copy="manifesto" data-split></p>
+      <span class="deco deco--spark deco--spark-4" data-art="sparkle" aria-hidden="true"></span>
+      <span class="deco deco--spark deco--spark-5" data-art="sparkle" aria-hidden="true"></span>
+    </section>
+
+    <!-- SHOWCASE — editorial ------------------------------------- -->
+    <section class="showcase">
+      <figure class="showcase__bg" data-media="showcase-bg" aria-hidden="true"></figure>
+      <figure class="showcase__room" data-media="showcase-room" data-parallax data-speed="-24"></figure>
+      <figure class="showcase__tree" data-media="showcase-tree" data-parallax data-speed="34"></figure>
+      <div class="showcase__text" data-reveal="rise">
+        <h2 data-copy="showcase.title">A protagonista da sala</h2>
+        <p data-copy="showcase.body"></p>
+      </div>
+      <span class="deco deco--corner deco--corner-br" data-art="corner" aria-hidden="true"></span>
+    </section>
+
+    <!-- MARQUEE ------------------------------------------------- -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__row" data-marquee>
+        <span>Árvores</span><i data-art="sparkle"></i><span>Guirlandas</span><i data-art="sparkle"></i>
+        <span>Ornamentos</span><i data-art="sparkle"></i><span>Ponteiras</span><i data-art="sparkle"></i>
+        <span>Luzes quentes</span><i data-art="sparkle"></i><span>Laços</span><i data-art="sparkle"></i>
+        <span>Árvores</span><i data-art="sparkle"></i><span>Guirlandas</span><i data-art="sparkle"></i>
+        <span>Ornamentos</span><i data-art="sparkle"></i><span>Ponteiras</span><i data-art="sparkle"></i>
+        <span>Luzes quentes</span><i data-art="sparkle"></i><span>Laços</span><i data-art="sparkle"></i>
+      </div>
+    </div>
+
+    <!-- REEL — parallax horizontal ---------------------------- -->
+    <section class="reel" data-reel aria-label="Detalhes da árvore">
+      <div class="reel__sticky">
+        <h2 class="reel__title" data-copy="reel.title">Cada detalhe pensado para durar</h2>
+        <div class="reel__track">
+          <figure class="reel__item reel__item--garland" data-reel-layer data-reel-speed="-550" data-art="garland"></figure>
+          <figure class="reel__item reel__item--pa"      data-reel-layer data-reel-speed="310"  data-media="reel-photo-a"></figure>
+          <figure class="reel__item reel__item--pb"      data-reel-layer data-reel-speed="-750" data-media="reel-photo-b"></figure>
+          <figure class="reel__item reel__item--wreath"  data-reel-layer data-reel-speed="-1300" data-art="detail-wreath"></figure>
+          <ul class="reel__notes" data-reel-layer data-reel-speed="280" data-copy-list="reel.items"></ul>
+        </div>
+        <div class="reel__bar" aria-hidden="true"><span data-reel-progress></span></div>
+      </div>
+    </section>
+
+    <!-- DETAILS — selos de qualidade -------------------------- -->
+    <section class="details">
+      <h2 class="details__title" data-reveal="rise" data-copy="details.title">Por que ela dura tantos natais</h2>
+      <ol class="details__list" data-reveal="stagger" data-details></ol>
+    </section>
+
+    <!-- KIT — versão decorada -------------------------------- -->
+    <section class="kit">
+      <figure class="kit__photo" data-media="kit-photo" data-parallax data-speed="-20"></figure>
+      <div class="kit__text" data-reveal="rise">
+        <span class="deco deco--topper" data-art="topper" aria-hidden="true"></span>
+        <h2 data-copy="kit.title">Tem versão que já vem decorada</h2>
+        <p data-copy="kit.body"></p>
+        <a class="btn" data-cta><span data-copy="hero.cta">Quero a minha</span></a>
+        <p class="kit__note" data-copy="kit.note"></p>
+      </div>
+    </section>
+
+    <!-- OFFER — clímax --------------------------------------- -->
+    <section class="offer" id="oferta">
+      <figure class="offer__scene" data-media="offer-scene" data-parallax data-speed="-18" aria-hidden="true"></figure>
+      <div class="offer__ring" aria-hidden="true"></div>
+      <span class="deco offer__orn offer__orn--1" data-art="bowMark" data-parallax data-speed="20" aria-hidden="true"></span>
+      <span class="deco offer__orn offer__orn--2" data-art="topper" data-parallax data-speed="-26" aria-hidden="true"></span>
+      <span class="deco deco--corner offer__corner offer__corner--tl" data-art="corner" aria-hidden="true"></span>
+      <span class="deco deco--corner offer__corner offer__corner--br" data-art="corner" aria-hidden="true"></span>
+      <div class="offer__panel" data-reveal="offer">
+        <p class="offer__label" data-copy="offer.label">A oferta de fim de ano</p>
+        <p class="offer__product" data-copy="offer.product">Árvore de Natal 210 cm</p>
+        <span class="deco deco--flourish" data-art="flourish" aria-hidden="true"></span>
+        <div class="offer__price">
+          <span class="offer__from">de <s data-price-from>R$ ——</s></span>
+          <span class="offer__to"><small>por</small> <strong data-price-to>R$ ——</strong></span>
+          <span class="offer__inst" data-price-inst></span>
+        </div>
+        <a class="btn btn--xl btn--full" data-cta><span data-copy="offer.cta">Quero garantir a minha</span></a>
+        <p class="offer__fine" data-copy="offer.fine">Pagamento no checkout seguro, fora desta página.</p>
+        <div class="offer__count" data-countdown hidden></div>
+      </div>
+    </section>
+
+    <!-- SOCIAL ---------------------------------------------- -->
+    <section class="social">
+      <h2 class="social__title" data-reveal="rise" data-copy="social.title">Quem já montou</h2>
+      <ul class="social__list" data-reveal="stagger" data-testimonials></ul>
+      <p class="social__note" data-copy="social.note"></p>
+    </section>
+
+    <!-- TRUST --------------------------------------------- -->
+    <section class="trust">
+      <h2 class="trust__title" data-reveal="rise" data-copy="trust.title">Sem letra miúda</h2>
+      <ul class="trust__list" data-reveal="stagger" data-copy-list="trust.items"></ul>
+    </section>
+
+    <!-- FAQ ---------------------------------------------- -->
+    <section class="faq">
+      <h2 class="faq__title" data-reveal="rise" data-copy="faq.title">Perguntas antes de comprar</h2>
+      <div class="faq__list" data-faq></div>
+    </section>
+
+    <!-- FINAL ------------------------------------------- -->
+    <section class="final">
+      <figure class="final__scene" data-media="final-scene" data-parallax data-speed="-46"></figure>
+      <div class="final__wash" aria-hidden="true"></div>
+      <span class="deco deco--laurel final__laurel" data-art="laurel" aria-hidden="true"></span>
+      <div class="final__copy" data-reveal="offer">
+        <h2 class="final__title">
+          <span class="line"><span data-copy="finalCta.lineTop">Dezembro</span></span>
+          <span class="line"><span data-copy="finalCta.lineBottom">chega rápido</span></span>
+        </h2>
+        <p class="final__body" data-copy="finalCta.body"></p>
+        <a class="btn btn--xl" data-cta><span data-copy="finalCta.cta">Quero a minha árvore</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__brand" data-brand-name>VÉSPER</div>
+    <ul class="foot__lines" data-copy-lines="footer.lines"></ul>
+    <ul class="foot__links" data-links="footer.links"></ul>
+    <p class="foot__legal">
+      © <span data-brand-year>2026</span> <span data-brand-name>VÉSPER</span>.
+      Conteúdo de campanha — Todos os direitos reservados.
+    </p>
+  </footer>
+
+  <a class="sticky-cta" data-cta data-sticky-cta hidden>
+    <span aria-hidden="true">🎄</span><span data-copy="nav.cta">Quero a minha</span>
+  </a>
+
+  <script src="assets/js/config.js?v=15"></script>
+  <script src="assets/js/svg.js?v=15"></script>
+  <script src="assets/js/main.js?v=15"></script>
+  <script src="assets/js/track.js?v=15" async></script>
+</body>
+</html>

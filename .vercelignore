@@ -1,0 +1,11 @@
+# pasta de ORIGINAIS da cliente na raiz do projeto (rascunhos .jfif etc).
+# O site NÃO usa esses arquivos — ele usa assets/img/.
+# A barra no começo é obrigatória: prende o padrão à raiz e NÃO afeta assets/img/.
+/img/
+/README.md
+
+# nunca subir
+/node_modules/
+/.vercel/
+/.env
+/.env.*

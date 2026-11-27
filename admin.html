@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="color-scheme" content="dark" />
+  <title>◉ PAINEL · CharmDecor</title>
+  <link rel="stylesheet" href="assets/css/admin.css?v=3" />
+</head>
+<body>
+
+  <!-- LOGIN -->
+  <div class="login" id="login">
+    <h1>Acesso restrito</h1>
+    <p><span class="prompt">root@charmdecor:~$</span> autenticar --painel-de-metricas</p>
+    <form id="loginForm">
+      <input type="password" id="pw" placeholder="••••••••••" autocomplete="current-password" autofocus />
+      <button type="submit">Autenticar</button>
+      <div class="err" id="loginErr"></div>
+    </form>
+  </div>
+
+  <!-- APP -->
+  <div id="app" class="hidden">
+    <div class="statusbar">
+      <span><span class="on">◉</span> SISTEMA ATIVO</span>
+      <span>NÓ: <b>natalina</b></span>
+      <span>FONTE: <b>edge · upstash</b></span>
+      <span>LAST SYNC: <b id="lastSync">--:--:--</b></span>
+    </div>
+
+    <div class="top">
+      <h1>CHARMDECOR<span class="accent">::</span>MÉTRICAS</h1>
+      <span class="meta" id="meta"></span>
+      <button class="btn" id="refreshBtn">Sync</button>
+      <button class="btn" id="autoBtn">Auto ⏻</button>
+      <button class="btn warn" id="logoutBtn">Sair</button>
+    </div>
+
+    <div class="tabs" id="tabs">
+      <button data-tab="rt" class="on">Tempo real</button>
+      <button data-tab="ov">Visão geral</button>
+      <button data-tab="fn">Funil</button>
+      <button data-tab="ac">Aquisição</button>
+      <button data-tab="au">Audiência</button>
+      <button data-tab="ct">Conteúdo</button>
+    </div>
+
+    <!-- TEMPO REAL -->
+    <section data-panel="rt">
+      <div class="grid g-4" style="margin-bottom:1rem">
+        <div class="card kpi"><span class="n big" id="rtOnline">0</span><span class="lbl">online agora</span></div>
+        <div class="card kpi"><span class="n" id="rtViews">0</span><span class="lbl">visitas · hoje</span></div>
+        <div class="card kpi"><span class="n" id="rtUniq">0</span><span class="lbl">únicos · hoje</span></div>
+        <div class="card kpi"><span class="n gr" id="rtCk">0</span><span class="lbl">checkout · hoje</span></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card">
+          <h3>Sessões ativas</h3>
+          <div class="tbl-scroll">
+            <table id="sessTbl"><thead><tr>
+              <th>Local</th><th>Aparelho</th><th>Origem</th><th>Seção</th><th class="num">Scroll</th><th class="num">Tempo</th><th>Status</th>
+            </tr></thead><tbody></tbody></table>
+          </div>
+          <div class="empty hidden" id="sessEmpty">nenhuma sessão ativa neste instante</div>
+        </div>
+        <div class="card">
+          <h3>Stream de eventos</h3>
+          <div class="tbl-scroll">
+            <table id="feedTbl"><thead><tr>
+              <th>Hora</th><th>Evento</th><th>Local</th><th>Aparelho</th><th>Detalhe</th>
+            </tr></thead><tbody></tbody></table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VISÃO GERAL -->
+    <section data-panel="ov" class="hidden">
+      <div class="grid g-4" style="margin-bottom:1rem">
+        <div class="card kpi"><span class="n" id="ovViews">0</span><span class="lbl">visitas (total)</span><span class="sub" id="ovViewsSub"></span></div>
+        <div class="card kpi"><span class="n" id="ovUniq">0</span><span class="lbl">visitantes únicos</span></div>
+        <div class="card kpi"><span class="n" id="ovSess">0</span><span class="lbl">sessões</span></div>
+        <div class="card kpi"><span class="n" id="ovCk">0</span><span class="lbl">cliques no checkout</span></div>
+        <div class="card kpi"><span class="n gr" id="ovConv">0%</span><span class="lbl">taxa de conversão</span><span class="sub">checkout ÷ visitas</span></div>
+        <div class="card kpi"><span class="n" id="ovDur">0s</span><span class="lbl">duração média</span></div>
+        <div class="card kpi"><span class="n" id="ovBounce">0%</span><span class="lbl">rejeição</span><span class="sub">saiu sem rolar</span></div>
+        <div class="card kpi"><span class="n" id="ovBots">0</span><span class="lbl">bots ignorados</span></div>
+      </div>
+      <div class="card span-2" style="margin-bottom:1rem">
+        <h3>Visitas · 30 dias <button class="btn" id="serieToggle">ver por hora</button></h3>
+        <div class="chart-wrap"><canvas id="chDays"></canvas></div>
+      </div>
+    </section>
+
+    <!-- FUNIL -->
+    <section data-panel="fn" class="hidden">
+      <div class="card span-2" style="margin-bottom:1rem">
+        <h3>Funil da campanha</h3>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card"><h3>Alcance por seção</h3><div class="list" id="secList"></div></div>
+        <div class="card"><h3>Profundidade de rolagem</h3><div class="chart-wrap sm"><canvas id="chScroll"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- AQUISIÇÃO -->
+    <section data-panel="ac" class="hidden">
+      <div class="grid g-2" style="margin-bottom:1rem">
+        <div class="card"><h3>Origem do tráfego</h3><div class="chart-wrap sm"><canvas id="chSrc"></canvas></div></div>
+        <div class="card"><h3>Conversões por origem</h3><div class="list" id="convSrcList"></div></div>
+      </div>
+      <div class="grid g-3" style="margin-bottom:1rem">
+        <div class="card"><h3>UTM campaign</h3><div class="list" id="utmCamp"></div></div>
+        <div class="card"><h3>UTM source</h3><div class="list" id="utmSrc"></div></div>
+        <div class="card"><h3>Referências</h3><div class="list" id="refList"></div></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card"><h3>Por hora do dia</h3><div class="chart-wrap sm"><canvas id="chHod"></canvas></div></div>
+        <div class="card"><h3>Por dia da semana</h3><div class="chart-wrap sm"><canvas id="chDow"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- AUDIÊNCIA -->
+    <section data-panel="au" class="hidden">
+      <div class="grid g-2" style="margin-bottom:1rem">
+        <div class="card"><h3>Países</h3><div class="list" id="countryList"></div></div>
+        <div class="card"><h3>Cidades</h3><div class="list" id="cityList"></div></div>
+      </div>
+      <div class="grid g-3" style="margin-bottom:1rem">
+        <div class="card"><h3>Aparelho</h3><div class="chart-wrap sm"><canvas id="chDev"></canvas></div></div>
+        <div class="card"><h3>Navegador</h3><div class="chart-wrap sm"><canvas id="chBrowser"></canvas></div></div>
+        <div class="card"><h3>Sistema</h3><div class="chart-wrap sm"><canvas id="chOs"></canvas></div></div>
+      </div>
+      <div class="grid g-2">
+        <div class="card"><h3>Estados / regiões</h3><div class="list" id="regionList"></div></div>
+        <div class="card"><h3>Idiomas</h3><div class="list" id="langList"></div></div>
+      </div>
+    </section>
+
+    <!-- CONTEÚDO -->
+    <section data-panel="ct" class="hidden">
+      <div class="grid g-2">
+        <div class="card"><h3>Botão que mais converte</h3><div class="list" id="ctaList"></div></div>
+        <div class="card"><h3>FAQ mais abertas</h3><div class="list" id="faqList"></div></div>
+      </div>
+    </section>
+
+    <p class="foot-note">métricas 1st-party · geo aproximada por ip · zero dados pessoais</p>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
+  <script src="assets/js/admin.js?v=3"></script>
+</body>
+</html>
