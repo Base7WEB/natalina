@@ -16,7 +16,7 @@
  * ========================================================================== */
 
 const CHECKOUT = {
-  url: "https://checkoutseguro.info/checkout/cmtpvcd0t0wku01prt7pfh6cj?offer=Q1ZUIGA",
+  url: "https://checkoutseguro.info/checkout/cmwzd6s5z007u01pxoy4mrsel?offer=JG1BC5I",
   newTab: false,
 };
 
