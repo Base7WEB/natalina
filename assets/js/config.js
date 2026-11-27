@@ -50,11 +50,11 @@ const BRAND = {
    *   • Preencheu as DUAS      -> o logo cabe dentro desse retângulo.
    *   • Use 0 para "deixar automático".
    * ---------------------------------------------------------------------- */
-  logoAlturaHeader:  52,       // altura do logo no cabeçalho
-  logoLarguraHeader: 375,        // largura do logo no cabeçalho
+  logoAlturaHeader:  57,       // altura do logo no cabeçalho
+  logoLarguraHeader: 390,        // largura do logo no cabeçalho
 
-  logoAlturaFooter:  58,       // altura do logo no rodapé
-  logoLarguraFooter: 0,        // largura do logo no rodapé
+  logoAlturaFooter:  63,       // altura do logo no rodapé
+  logoLarguraFooter: 20,        // largura do logo no rodapé
 
   logoInvertNoRodape: false,   // true = deixa o logo branco no rodapé escuro
 };
